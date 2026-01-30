@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: medical-rag-chatbot
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: PINECONE_API_KEY
+        sync: false
+      - key: PINECONE_INDEX_NAME
+        value: medical-book-index
+      - key: PINECONE_NAMESPACE
+        value: medical-book
+      - key: PINECONE_EMBED_MODEL
+        value: multilingual-e5-large
+      - key: PINECONE_DIMENSION
+        value: "1024"
+      - key: PINECONE_METRIC
+        value: cosine
+      - key: PINECONE_CLOUD
+        value: aws
+      - key: PINECONE_REGION
+        value: us-east-1
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: llama-3.1-70b-versatile
+      - key: TOP_K
+        value: "5"
+      - key: MAX_TOKENS
+        value: "800"
