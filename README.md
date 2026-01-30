@@ -36,9 +36,7 @@ PINECONE_METRIC=cosine
 PINECONE_CLOUD=aws
 PINECONE_REGION=us-east-1
 
-GROQ_MODEL=llama-3.1-70b-versatile
-TOP_K=5
-MAX_TOKENS=800
+
 ```
 
 ---
@@ -71,6 +69,7 @@ Open: http://localhost:8080
 ---
 
 ## 4) Deploy to Render
+live link- https://medical-rag-fcnh.onrender.com
 
 ### Recommended approach
 1. Push this project to GitHub.
